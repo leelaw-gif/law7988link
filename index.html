@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>청주 이주용 법무사</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif;
+      background-color: #eceef2;
+      color: #191f28;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    /* 모바일 중심 메인 컨테이너 */
+    .container {
+      width: 100%;
+      max-width: 480px;
+      background-color: #f4f5f7;
+      min-height: 100vh;
+      box-shadow: 0 0 24px rgba(0, 0, 0, 0.06);
+      padding-bottom: 48px;
+    }
+
+    /* 상단 배경 이미지 배너 */
+    .banner {
+      width: 100%;
+      height: 190px;
+      background-color: #ffffff;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    /* 프로필 영역 */
+    .profile-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 20px;
+      margin-top: -46px;
+      margin-bottom: 24px;
+    }
+
+    .profile-img {
+      width: 92px;
+      height: 92px;
+      border-radius: 26px;
+      object-fit: cover;
+      background-color: #ffffff;
+      border: 3px solid #f4f5f7;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .profile-title {
+      margin-top: 14px;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      text-align: center;
+    }
+
+    .profile-subtitle {
+      margin-top: 6px;
+      font-size: 13.5px;
+      color: #6b7684;
+      text-align: center;
+    }
+
+    /* 링크 카드 리스트 */
+    .link-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 0 20px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      background-color: #ffffff;
+      border-radius: 18px;
+      padding: 12px 18px;
+      text-decoration: none;
+      color: #191f28;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      min-height: 76px;
+    }
+
+    .link-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .link-card:active {
+      transform: scale(0.99);
+    }
+
+    /* 좌측 로고 이미지 영역 */
+    .link-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      object-fit: contain; /* 로고 이미지가 잘리지 않고 비율대로 들어감 */
+      flex-shrink: 0;
+      background-color: #ffffff;
+    }
+
+    /* 우측 텍스트 영역 */
+    .link-text {
+      flex: 1;
+      text-align: center;
+      padding: 0 12px;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <!-- 상단 배경 이미지 -->
+    <div id="banner" class="banner"></div>
+
+    <!-- 프로필 사진 및 제목 -->
+    <section class="profile-section">
+      <img id="profileImg" class="profile-img" alt="프로필 이미지" />
+      <h1 id="profileTitle" class="profile-title"></h1>
+      <p id="profileSubtitle" class="profile-subtitle"></p>
+    </section>
+
+    <!-- URL 링크 박스 목록 -->
+    <section id="linkList" class="link-list"></section>
+  </main>
+
+  <script>
+    // =================================================================
+    // [설정 영역] GitHub에 올린 이미지 파일명과 실제 링크 주소(url)만 수정하세요.
+    // =================================================================
+    const CONFIG = {
+      bannerImage: "banner.png",
+      profileImage: "profile.png",
+      title: "청주 이주용 법무사",
+      subtitle: "",
+
+      links: [
+        {
+          title: "무료 개인회생 · 파산 자가진단\n(PC용)",
+          url: "https://example.com/diagnosis",
+          icon: "icon_diagnosis.png"
+        },
+        {
+          title: "상담 문의 : 네이버톡톡",
+          url: "https://talk.naver.com/",
+          icon: "icon_talktalk.png"
+        },
+        {
+          title: "이주용 법무사 공식 유튜브",
+          url: "https://www.youtube.com/",
+          icon: "icon_youtube.png"
+        },
+        {
+          title: "이주용 법무사 공식 블로그",
+          url: "https://blog.naver.com/",
+          icon: "icon_blog.png"
+        },
+        {
+          title: "이주용 법무사 공식 인스타그램",
+          url: "https://www.instagram.com/",
+          icon: "icon_instagram.png"
+        },
+        {
+          title: "카카오 지도",
+          url: "https://map.kakao.com/",
+          icon: "icon_kakaomap.png"
+        }
+      ]
+    };
+    // =================================================================
+
+    const fallbackSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100' height='100' rx='20' fill='%23eef0f3'/%3E%3C/svg%3E";
+
+    const bannerEl = document.getElementById("banner");
+    if (CONFIG.bannerImage) {
+      bannerEl.style.backgroundImage = `url('${CONFIG.bannerImage}')`;
+    }
+
+    const profileImgEl = document.getElementById("profileImg");
+    profileImgEl.src = CONFIG.profileImage;
+    profileImgEl.onerror = () => {
+      profileImgEl.src = fallbackSvg;
+    };
+
+    document.getElementById("profileTitle").textContent = CONFIG.title;
+
+    const subtitleEl = document.getElementById("profileSubtitle");
+    if (CONFIG.subtitle) {
+      subtitleEl.textContent = CONFIG.subtitle;
+    } else {
+      subtitleEl.style.display = "none";
+    }
+
+    const linkListEl = document.getElementById("linkList");
+    CONFIG.links.forEach((item) => {
+      const a = document.createElement("a");
+      a.className = "link-card";
+      a.href = item.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+
+      const img = document.createElement("img");
+      img.className = "link-icon";
+      img.src = item.icon;
+      img.alt = "";
+      img.onerror = () => {
+        img.src = fallbackSvg;
+      };
+
+      const textDiv = document.createElement("div");
+      textDiv.className = "link-text";
+      textDiv.innerHTML = item.title.replace(/\n/g, "<br>");
+
+      a.appendChild(img);
+      a.appendChild(textDiv);
+      linkListEl.appendChild(a);
+    });
+  </script>
+</body>
+</html>
